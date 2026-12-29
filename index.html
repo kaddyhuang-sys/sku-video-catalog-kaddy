@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopee Livestream Hot SKU Bible</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #302b2a; background: #f8f6f5; font-family: Arial, "Microsoft YaHei", sans-serif; }
+    .hero { min-height: 245px; padding: 28px 3.2%; color: #fff; background: linear-gradient(112deg, #fa5b35, #df2d16); }
+    .hero-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    h1 { margin: 0; font: bold clamp(25px, 3.1vw, 38px)/1.2 Georgia, "Microsoft YaHei", serif; }
+    .external { padding: 5px 11px; border-radius: 20px; background: #ffffff38; font: bold 11px Georgia, serif; letter-spacing: 1px; }
+    .updated { margin-left: auto; padding: 8px 13px; border: 1px solid #ffffff55; border-radius: 18px; background: #ffffff22; font-size: 12px; }
+    .intro { width: min(700px, 100%); margin-top: 14px; padding: 12px 16px; border-left: 3px solid #ffd19d; border-radius: 9px; background: #a92b1a38; font-size: 13px; line-height: 1.8; }
+    .tabs { display: flex; gap: 9px; margin-top: 16px; }
+    .tab { padding: 9px 14px; border: 1px solid #ffffff66; border-radius: 20px; color: white; font-weight: 700; font-size: 13px; }
+    .tab.active { border-color: white; color: #c63b22; background: white; }
+    main { padding: 24px 2%; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr 1fr 1.05fr; gap: 10px; padding: 20px; border: 1px solid #eee8e6; border-radius: 17px; background: white; box-shadow: 0 4px 20px #3823150b; }
+    select { width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid #e8e2e0; border-radius: 8px; color: #544d4a; background: #faf9f9; font-size: 14px; }
+    .filter-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 6px; }
+    .filter-item { display: flex; align-items: center; gap: 8px; color: #77706e; font-size: 12px; font-weight: 700; letter-spacing: .2px; }
+    .filter-item select { width: auto; min-width: 115px; }
+    .count { margin-left: auto; padding: 7px 13px; border-radius: 18px; color: #c9432c; background: #fff3ef; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .card { overflow: hidden; border: 1px solid #eee9e7; border-radius: 16px; background: white; box-shadow: 0 3px 16px #3823150b; }
+    .media { position: relative; background: #151515; }
+    .media video { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .site { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 5px 9px; border-radius: 18px; color: white; background: #e94536; font-size: 12px; font-weight: 700; }
+    .details { padding: 13px 14px 15px; }
+    .line1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .price { color: #3a3331; font-weight: 700; }
+    .type { color: #777; font-size: 11px; }
+    .category { margin-top: 8px; color: #55504e; font-size: 13px; }
+    .trend { display: inline-block; margin-top: 8px; padding: 4px 8px; border-radius: 15px; color: #16834a; background: #e9f8ef; font-size: 11px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #f0ecea; color: #696260; font-size: 11px; line-height: 1.5; }
+    .stats strong { color: #342d2a; font-weight: 700; }
+    .sku-id { margin-top: 8px; color: #8a8380; font-size: 11px; }
+    @media (max-width: 950px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .filters { grid-template-columns: 1fr 1fr; padding: 14px; } .updated { margin-left: 0; } }
+    @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <h1>Shopee Livestream Hot SKU Bible</h1>
+      <span class="external">EXTERNAL</span>
+      <span class="updated">数据最后更新：待填写</span>
+    </div>
+    <div class="intro">
+      ✨ 直播精选热销品 · 涵盖多站点，帮你快速锁定爆款选品<br>
+      📊 ADO 与 ADG 可按需要展示<br>
+      🔒 提示：当前页面仅供选品参考，不提供外部商品跳转链接。
+    </div>
+    <nav class="tabs"><span class="tab active">🔥 热门 SKU</span><span class="tab">📊 直播类目大盘</span></nav>
+  </header>
+  <main>
+    <section class="filters" aria-label="筛选条件">
+      <select aria-label="L1 类目"><option>L1 类目</option></select>
+      <select aria-label="L2 类目"><option>L2 类目</option></select>
+      <select aria-label="L3 类目"><option>L3 类目</option></select>
+      <select aria-label="排序"><option>📊 排序</option><option>ADO MTD ↓</option><option>ADG MTD ↓</option></select>
+      <div class="filter-row">
+        <label class="filter-item">🌏 站点 <select><option>全部站点</option><option>BR</option><option>MX</option><option>MY</option><option>PH</option><option>SG</option><option>TH</option><option>TW</option><option>VN</option></select></label>
+        <label class="filter-item">🏪 SELLER TYPE <select><option>全部类型</option><option>CB</option><option>CNLS</option></select></label>
+        <label class="filter-item">🛠 OPERATION TYPE <select><option>全部类型</option><option>KOL</option><option>Shop</option><option>Others</option></select></label>
+        <label class="filter-item">📈 LS ADO MOM <select><option>全部趋势</option><option>正增长</option><option>负增长</option><option>持平</option></select></label>
+        <span class="count">共 5 款</span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="SKU 视频卡片">
+      <article class="card"><div class="media"><span class="site">站点</span><video controls playsinline preload="metadata"><source src="https://mms.vod.susercontent.com/api/v4/11110124/mms/br-11110124-6v6x4-mrzkiutlp2x143.mp4" type="video/mp4"></video></div><div class="details"><div class="line1"><span class="price">价格：待填写</span><span class="type">类型：待填写</span></div><div class="category">类目：待填写</div><span class="trend">LS ADO MoM —</span><div class="stats"><span>ADO MTD<br><strong>待填写</strong></span><span>ADO MoM<br><strong>待填写</strong></span><span>LS ADO<br><strong>待填写</strong></span><span>LS ADG<br><strong>待填写</strong></span></div><div class="sku-id">ID：待填写 · 视频 1</div></div></article>
+      <article class="card"><div class="media"><span class="site">站点</span><video controls playsinline preload="metadata"><source src="https://mms.vod.susercontent.com/api/v4/11110124/mms/br-11110124-6v7oz-munyz9x5n281a9.mp4" type="video/mp4"></video></div><div class="details"><div class="line1"><span class="price">价格：待填写</span><span class="type">类型：待填写</span></div><div class="category">类目：待填写</div><span class="trend">LS ADO MoM —</span><div class="stats"><span>ADO MTD<br><strong>待填写</strong></span><span>ADO MoM<br><strong>待填写</strong></span><span>LS ADO<br><strong>待填写</strong></span><span>LS ADG<br><strong>待填写</strong></span></div><div class="sku-id">ID：待填写 · 视频 2</div></div></article>
+      <article class="card"><div class="media"><span class="site">站点</span><video controls playsinline preload="metadata"><source src="https://down-cvs-br.vod.susercontent.com/api/v4/11110124/mms/br-11110124-6v65g-mjjcxrc6kj5taf.mp4" type="video/mp4"></video></div><div class="details"><div class="line1"><span class="price">价格：待填写</span><span class="type">类型：待填写</span></div><div class="category">类目：待填写</div><span class="trend">LS ADO MoM —</span><div class="stats"><span>ADO MTD<br><strong>待填写</strong></span><span>ADO MoM<br><strong>待填写</strong></span><span>LS ADO<br><strong>待填写</strong></span><span>LS ADG<br><strong>待填写</strong></span></div><div class="sku-id">ID：待填写 · 视频 3</div></div></article>
+      <article class="card"><div class="media"><span class="site">站点</span><video controls playsinline preload="metadata"><source src="https://mms.vod.susercontent.com/api/v4/11110124/mms/br-11110124-6v7p0-mt1k2p8ewc91a8.mp4" type="video/mp4"></video></div><div class="details"><div class="line1"><span class="price">价格：待填写</span><span class="type">类型：待填写</span></div><div class="category">类目：待填写</div><span class="trend">LS ADO MoM —</span><div class="stats"><span>ADO MTD<br><strong>待填写</strong></span><span>ADO MoM<br><strong>待填写</strong></span><span>LS ADO<br><strong>待填写</strong></span><span>LS ADG<br><strong>待填写</strong></span></div><div class="sku-id">ID：待填写 · 视频 4</div></div></article>
+      <article class="card"><div class="media"><span class="site">站点</span><video controls playsinline preload="metadata"><source src="https://down-cvs-br.vod.susercontent.com/api/v4/11110124/mms/br-11110124-6v5dn-mg12db984lxj5d.mp4" type="video/mp4"></video></div><div class="details"><div class="line1"><span class="price">价格：待填写</span><span class="type">类型：待填写</span></div><div class="category">类目：待填写</div><span class="trend">LS ADO MoM —</span><div class="stats"><span>ADO MTD<br><strong>待填写</strong></span><span>ADO MoM<br><strong>待填写</strong></span><span>LS ADO<br><strong>待填写</strong></span><span>LS ADG<br><strong>待填写</strong></span></div><div class="sku-id">ID：待填写 · 视频 5</div></div></article>
+    </section>
+  </main>
+</body>
+</html>
