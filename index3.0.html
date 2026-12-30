@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopee Video Hot SKU Bible</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #302b2a; background: #f8f6f5; font-family: Arial, "Microsoft YaHei", sans-serif; }
+    .hero { min-height: 245px; padding: 28px 3.2%; color: #fff; background: linear-gradient(112deg, #fa5b35, #df2d16); }
+    .hero-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    h1 { margin: 0; font: bold clamp(25px, 3.1vw, 38px)/1.2 Georgia, "Microsoft YaHei", serif; }
+    .external { padding: 5px 11px; border-radius: 20px; background: #ffffff38; font: bold 11px Georgia, serif; letter-spacing: 1px; }
+    .updated { margin-left: auto; padding: 8px 13px; border: 1px solid #ffffff55; border-radius: 18px; background: #ffffff22; font-size: 12px; }
+    .intro { width: min(700px, 100%); margin-top: 14px; padding: 12px 16px; border-left: 3px solid #ffd19d; border-radius: 9px; background: #a92b1a38; font-size: 13px; line-height: 1.8; }
+    .tabs { display: flex; gap: 9px; margin-top: 16px; }
+    .tab { padding: 9px 14px; border: 1px solid #ffffff66; border-radius: 20px; color: white; font-weight: 700; font-size: 13px; }
+    .tab.active { border-color: white; color: #c63b22; background: white; }
+    main { padding: 24px 2%; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr 1fr 1.05fr; gap: 10px; padding: 20px; border: 1px solid #eee8e6; border-radius: 17px; background: white; box-shadow: 0 4px 20px #3823150b; }
+    select { width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid #e8e2e0; border-radius: 8px; color: #544d4a; background: #faf9f9; font-size: 14px; }
+    .filter-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 6px; }
+    .filter-item { display: flex; align-items: center; gap: 8px; color: #77706e; font-size: 12px; font-weight: 700; letter-spacing: .2px; }
+    .filter-item select { width: auto; min-width: 115px; }
+    .count { margin-left: auto; padding: 7px 13px; border-radius: 18px; color: #c9432c; background: #fff3ef; font-weight: 700; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .card { overflow: hidden; border: 1px solid #eee9e7; border-radius: 16px; background: white; box-shadow: 0 3px 16px #3823150b; }
+    .media { position: relative; background: #151515; }
+    .media video { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .site { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 5px 9px; border-radius: 18px; color: white; background: #e94536; font-size: 12px; font-weight: 700; }
+    .details { padding: 15px; }
+    .price-row { display: flex; align-items: baseline; gap: 9px; }
+    .price-label { color: #9b8f8b; font-size: 12px; }
+    .price-value { color: #ee4b32; font-size: 25px; font-weight: 800; letter-spacing: -.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .tag { padding: 5px 11px; border: 1px solid; border-radius: 18px; font-size: 11px; font-weight: 700; }
+    .tag.seller { border-color: #b7d9f5; color: #1780c3; background: #eef8ff; }
+    .tag.category-tag { border-color: #f5c1c8; color: #e24351; background: #fff5f6; }
+    .tag.video-tag { border-color: #e2d9fa; color: #7654ae; background: #f7f3ff; }
+    .category-path { margin-top: 9px; color: #958b87; font-size: 11px; line-height: 1.45; }
+    .mom-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid #eee5e8; border-radius: 11px; background: #fbf8f9; }
+    .mom-label { color: #92878c; font-size: 12px; font-weight: 700; }
+    .mom-value { color: #14864e; font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .mom-panel.down .mom-value { color: #e34b50; }
+    .mom-panel.flat .mom-value { color: #6a7b91; }
+    .mom-mark { margin-right: 5px; }
+    .metric-box { margin-top: 10px; padding: 10px 12px; border: 1px solid #eee5e8; border-radius: 11px; background: #fbf8f9; text-align: center; }
+    .metric-label { color: #958b91; font-size: 12px; font-weight: 700; }
+    .metric-value { margin-top: 3px; color: #1780c3; font-size: 16px; font-weight: 800; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 24px 0; }
+    .pagination button { padding: 9px 14px; border: 1px solid #e5dcd8; border-radius: 8px; color: #ba452e; background: white; cursor: pointer; }
+    .pagination button:disabled { color: #aaa; cursor: default; }
+    .empty { grid-column: 1 / -1; padding: 44px; color: #777; text-align: center; }
+    @media (max-width: 950px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .filters { grid-template-columns: 1fr 1fr; padding: 14px; } .updated { margin-left: 0; } }
+    @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <h1>Shopee Video Hot SKU Bible</h1>
+      <span class="external">EXTERNAL</span>
+      <span class="updated">数据最后更新：2026/12/29</span>
+    </div>
+    <div class="intro">
+      ✨ 直播精选热销品 · 涵盖多站点，帮你快速锁定爆款选品<br>
+      📊 Video ADO 采用区间展示，MoM 以百分比显示<br>
+      🔒 提示：当前页面仅供选品参考，不提供外部商品跳转链接。
+    </div>
+    <nav class="tabs"><span class="tab active">🔥 热门 SKU</span><span class="tab">📊 直播类目大盘</span></nav>
+  </header>
+  <main>
+    <section class="filters" aria-label="筛选条件">
+      <select id="l1Filter" aria-label="L1 类目"><option value="">L1 类目</option></select>
+      <select id="l2Filter" aria-label="L2 类目"><option value="">L2 类目</option></select>
+      <select id="l3Filter" aria-label="L3 类目"><option value="">L3 类目</option></select>
+      <select id="sortOrder" aria-label="排序">
+        <option value="videoAdo" selected>📊 Video ADO ↓</option><option value="videoAdoMom">Video ADO MoM ↓</option>
+      </select>
+      <div class="filter-row">
+        <label class="filter-item">🌏 站点 <select id="siteFilter"><option value="">全部站点</option></select></label>
+        <label class="filter-item">🏪 SELLER TYPE <select id="sellerFilter"><option value="">全部类型</option></select></label>
+        <label class="filter-item">🛠 VIDEO TYPE <select id="videoTypeFilter"><option value="">全部类型</option></select></label>
+        <label class="filter-item">📈 VIDEO ADO MOM <select id="momFilter"><option value="">全部趋势</option><option value="up">正增长</option><option value="down">负增长</option><option value="flat">持平</option></select></label>
+        <span class="count" id="count">读取商品中…</span>
+      </div>
+    </section>
+    <section class="grid" id="productGrid" aria-label="SKU 视频卡片"></section>
+    <nav class="pagination" aria-label="分页">
+      <button id="prevPage" type="button">←</button><span id="pageLabel"></span><button id="nextPage" type="button">→</button>
+    </nav>
+  </main>
+  <script src="products.js"></script>
+  <script>
+    const products = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+    const pageSize = 24;
+    let page = 1;
+    const $ = id => document.getElementById(id);
+    const numeric = value => {
+      const match = String(value ?? "").replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+      return match ? Number(match[0]) : 0;
+    };
+    const unique = key => [...new Set(products.map(p => p[key]).filter(Boolean))].sort((a,b) => String(a).localeCompare(String(b)));
+    function fill(id, values, label) {
+      const select = $(id);
+      values.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value; option.textContent = value; select.appendChild(option);
+      });
+      select.setAttribute("aria-label", label);
+    }
+    function setOptions(id, values, label) {
+      const select = $(id);
+      select.replaceChildren(new Option(label, ""));
+      [...new Set(values.filter(Boolean))].sort((a,b) => String(a).localeCompare(String(b))).forEach(value => {
+        select.add(new Option(value, value));
+      });
+    }
+    fill("l1Filter", unique("l1"), "L1 类目");
+    fill("l2Filter", unique("l2"), "L2 类目");
+    fill("l3Filter", unique("l3"), "L3 类目");
+    fill("siteFilter", unique("site"), "站点");
+    fill("sellerFilter", unique("sellerType"), "Seller Type");
+    fill("videoTypeFilter", unique("videoType"), "Video Type");
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function filteredProducts() {
+      const momMode = $("momFilter").value;
+      return products.filter(p =>
+        (!$("l1Filter").value || p.l1 === $("l1Filter").value) &&
+        (!$("l2Filter").value || p.l2 === $("l2Filter").value) &&
+        (!$("l3Filter").value || p.l3 === $("l3Filter").value) &&
+        (!$("siteFilter").value || p.site === $("siteFilter").value) &&
+        (!$("sellerFilter").value || p.sellerType === $("sellerFilter").value) &&
+        (!$("videoTypeFilter").value || p.videoType === $("videoTypeFilter").value) &&
+        (!momMode || (momMode === "up" ? numeric(p.videoAdoMom) > 0 : momMode === "down" ? numeric(p.videoAdoMom) < 0 : numeric(p.videoAdoMom) === 0))
+      ).sort((a,b) => numeric(b[$("sortOrder").value]) - numeric(a[$("sortOrder").value]));
+    }
+    function card(p) {
+      const mom = numeric(p.videoAdoMom);
+      const momText = p.videoAdoMom || "—";
+      const momClass = mom < 0 ? "down" : mom > 0 ? "up" : "flat";
+      const arrow = mom < 0 ? "▼" : mom > 0 ? "▲" : "–";
+      const signedMom = mom > 0 ? "+" + momText : momText;
+      return '<article class="card"><div class="media"><span class="site">' + esc(p.site) + '</span><video controls playsinline preload="none" poster="' + esc(p.imageUrl) + '"><source src="' + esc(p.videoUrl) + '" type="video/mp4">浏览器暂不支持视频播放</video></div><div class="details"><div class="price-row"><span class="price-label">价格</span><span class="price-value">$' + esc(p.priceUsd) + ' USD</span></div><div class="tags"><span class="tag seller">' + esc(p.sellerType) + '</span><span class="tag category-tag">' + esc(p.l3) + '</span><span class="tag video-tag">' + esc(p.videoType) + '</span></div><div class="category-path">' + esc(p.l1) + ' · ' + esc(p.l2) + '</div><div class="metric-box"><div class="metric-label">VIDEO ADO</div><div class="metric-value">' + esc(p.videoAdo) + '</div></div><div class="mom-panel ' + momClass + '"><span class="mom-label">Video ADO MoM</span><strong class="mom-value"><span class="mom-mark">' + arrow + '</span>' + esc(signedMom) + '</strong></div></div></article>';
+    }
+    function render() {
+      const list = filteredProducts();
+      const pages = Math.max(1, Math.ceil(list.length / pageSize));
+      page = Math.min(page, pages);
+      $("count").textContent = "共 " + list.length.toLocaleString("zh-CN") + " 款";
+      $("pageLabel").textContent = page + " / " + pages;
+      $("prevPage").disabled = page <= 1; $("nextPage").disabled = page >= pages;
+      const slice = list.slice((page - 1) * pageSize, page * pageSize);
+      $("productGrid").innerHTML = slice.length ? slice.map(card).join("") : '<div class="empty">没有符合条件的商品</div>';
+    }
+    $("l1Filter").addEventListener("change", () => {
+      const l1 = $("l1Filter").value;
+      $("l2Filter").value = "";
+      $("l3Filter").value = "";
+      const underL1 = products.filter(p => !l1 || p.l1 === l1);
+      setOptions("l2Filter", underL1.map(p => p.l2), "L2 类目");
+      setOptions("l3Filter", underL1.map(p => p.l3), "L3 类目");
+      page = 1; render();
+    });
+    $("l2Filter").addEventListener("change", () => {
+      const l1 = $("l1Filter").value;
+      const l2 = $("l2Filter").value;
+      $("l3Filter").value = "";
+      const underL2 = products.filter(p => (!l1 || p.l1 === l1) && (!l2 || p.l2 === l2));
+      setOptions("l3Filter", underL2.map(p => p.l3), "L3 类目");
+      page = 1; render();
+    });
+    ["l3Filter","sortOrder","siteFilter","sellerFilter","videoTypeFilter","momFilter"].forEach(id => $(id).addEventListener("change", () => { page = 1; render(); }));
+    $("prevPage").addEventListener("click", () => { page--; render(); });
+    $("nextPage").addEventListener("click", () => { page++; render(); });
+    $("sortOrder").value = "videoAdo";
+    render();
+  </script>
+</body>
+</html>
